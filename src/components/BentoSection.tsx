@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type RefObject } from "react";
 import gsap from "gsap";
 
 const FAVOURITES = [
@@ -14,8 +14,11 @@ export default function BentoSection() {
   const centerRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
 
-  function enter(ref: React.RefObject<HTMLDivElement>, toY: number) {
-    gsap.to(ref.current, {
+  function enter(ref: RefObject<HTMLDivElement | null>, toY: number) {
+    const element = ref.current;
+    if (!element) return;
+
+    gsap.to(element, {
       rotateY: toY,
       rotateX: 0,
       translateZ: 60,
@@ -26,8 +29,11 @@ export default function BentoSection() {
     });
   }
 
-  function leave(ref: React.RefObject<HTMLDivElement>, initialY: number) {
-    gsap.to(ref.current, {
+  function leave(ref: RefObject<HTMLDivElement | null>, initialY: number) {
+    const element = ref.current;
+    if (!element) return;
+
+    gsap.to(element, {
       rotateY: initialY,
       rotateX: 0,
       translateZ: 0,
